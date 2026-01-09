@@ -18,10 +18,17 @@ export async function deleteClient(id) {
 }
 
 export async function updateClient(client) {
+  const payload = {
+    nombre: client.nombre,
+    apellido: client.apellido,
+    telefonoCelular: client.telefonoCelular,
+    email: client.email,
+  };
+
   const response = await fetch(`${API_URL}/${client.id}`, {
     method: "PUT",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(client),
+    body: JSON.stringify(payload),
   });
 
   if (!response.ok) {
@@ -30,6 +37,7 @@ export async function updateClient(client) {
 
   return response.json();
 }
+
 
 export async function createClient(client) {
   const response = await fetch(API_URL, {

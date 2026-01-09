@@ -4,7 +4,7 @@ function ClientForm({ initialData, onSave, onCancel }) {
   const [form, setForm] = useState({
     nombre: "",
     apellido: "",
-    telefono: "",
+    telefonoCelular: "",
     email: "",
     cuit: "",
     razonSocial: "",
@@ -20,7 +20,7 @@ function ClientForm({ initialData, onSave, onCancel }) {
       setForm({
         nombre: initialData.nombre || "",
         apellido: initialData.apellido || "",
-        telefono: initialData.telefono || "",
+        telefonoCelular: initialData.telefonoCelular || "",
         email: initialData.email || "",
         cuit: initialData.cuit || "",
         razonSocial: initialData.razonSocial || "",
@@ -43,7 +43,7 @@ function ClientForm({ initialData, onSave, onCancel }) {
 
   function handleTelefonoChange(e) {
     const value = e.target.value.replace(/[^0-9-]/g, "");
-    setForm({ ...form, telefono: value });
+    setForm({ ...form, telefonoCelular: value });
   }
 
   function handleCuitChange(e) {
@@ -65,8 +65,8 @@ function ClientForm({ initialData, onSave, onCancel }) {
       newErrors.apellido = "El apellido es obligatorio";
     }
 
-    if (!form.telefono.trim()) {
-      newErrors.telefono = "El teléfono es obligatorio";
+    if (!form.telefonoCelular.trim()) {
+      newErrors.telefonoCelular = "El teléfono es obligatorio";
     }
 
     if (!form.email.trim()) {
@@ -147,14 +147,14 @@ function ClientForm({ initialData, onSave, onCancel }) {
             <label className="form-label">Teléfono</label>
             <input
               type="text"
-              name="telefono"
+              name="telefonoCelular"
               className="form-control"
               placeholder="11-1234-5678"
-              value={form.telefono}
+              value={form.telefonoCelular}
               onChange={handleTelefonoChange}
             />
-            {errors.telefono && (
-              <div className="text-danger">{errors.telefono}</div>
+            {errors.telefonoCelular && (
+              <div className="text-danger">{errors.telefonoCelular}</div>
             )}
           </div>
 

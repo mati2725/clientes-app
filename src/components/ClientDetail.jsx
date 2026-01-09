@@ -26,7 +26,7 @@ function ClientDetail({ client, onEdit }) {
         </p>
 
         <p>
-          <strong>Teléfono:</strong> {client.telefono}
+          <strong>Teléfono:</strong> {client.telefonoCelular}
         </p>
 
         <p>

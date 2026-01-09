@@ -84,32 +84,33 @@ function ClientsPage() {
   }
 
   async function handleSaveClient(clientData) {
-    try {
-      setLoading(true);
-      setError(null);
+  try {
+    setLoading(true);
+    setError(null);
 
-      if (isCreating) {
-        const newClient = await createClient(clientData);
-        setClients([...clients, newClient]);
-        setSelectedClient(newClient);
-      } else {
-        const updatedClient = await updateClient(clientData);
-        setClients(
-          clients.map((c) =>
-            c.id === updatedClient.id ? updatedClient : c
-          )
-        );
-        setSelectedClient(updatedClient);
-      }
-
-      setIsEditing(false);
-      setIsCreating(false);
-    } catch (err) {
-      setError(err.message || "Error al guardar cliente");
-    } finally {
-      setLoading(false);
+    if (isCreating) {
+      const newClient = await createClient(clientData);
+      setClients([...clients, newClient]);
+      setSelectedClient(newClient);
+    } else {
+      await updateClient(clientData);
+      setClients(
+        clients.map(c =>
+          c.id === clientData.id ? clientData : c
+        )
+      );
+      setSelectedClient(clientData);
     }
+
+    setIsEditing(false);
+    setIsCreating(false);
+  } catch (err) {
+    setError(err.message || "Error al guardar cliente");
+  } finally {
+    setLoading(false);
   }
+}
+
 
   function handleCancelForm() {
     setIsEditing(false);
