@@ -1,73 +1,68 @@
-# React + TypeScript + Vite
+# Clientes App – Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicación frontend desarrollada en **React** que permite visualizar y administrar clientes (ABM), consumiendo una **API REST** previamente desarrollada.
 
-Currently, two official plugins are available:
+Este proyecto forma parte del **Challenge Técnico Intuit / Yappa**.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Funcionalidad
 
-## React Compiler
+La aplicación permite:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Visualizar el listado de clientes
+- Buscar clientes por nombre mediante filtrado en memoria
+- Seleccionar un cliente y ver su detalle
+- Crear nuevos clientes
+- Editar datos básicos de un cliente
+- Eliminar clientes
+- Validar los datos ingresados (validaciones básicas en frontend)
+- Manejar errores de comunicación con la API
 
-## Expanding the ESLint configuration
+## Tecnologías utilizadas
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- **React** (Vite)
+- **JavaScript (ES6+)**
+- **Bootstrap** para estilos
+- **Fetch API** para comunicación con el backend
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Se priorizó un enfoque simple y claro, evitando librerías adicionales innecesarias.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Estructura del proyecto
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+### Descripción general
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+- **Pages**: componentes de alto nivel que representan pantallas.
+- **Components**: componentes reutilizables y específicos de UI.
+- **Services**: capa de acceso a la API (separación de responsabilidades).
+- **App / main**: configuración y bootstrap de la aplicación.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## Comunicación con la API
+
+La aplicación consume una API REST desarrollada en .NET.
+
+Endpoints utilizados (ejemplo):
+
+- `GET /api/clients`
+- `DELETE /api/clients/{id}`
+- `PUT /api/clients/{id}`
+- `POST /api/clients`
+
+La URL base de la API se define directamente en el servicio de clientes.
+
+
+## Validaciones
+
+Se realizan validaciones del lado del frontend para:
+
+- Campos obligatorios
+- Formato de email
+- Formato de teléfono celular
+
+Las validaciones se implementan de forma simple para evitar el envío de datos inválidos al backend.
+
+
+## Manejo de errores
+
+- Se controla el error de respuesta de la API
+- Se muestran mensajes de error básicos al usuario
+- Se evita que la aplicación se rompa ante fallos de red o errores inesperados
